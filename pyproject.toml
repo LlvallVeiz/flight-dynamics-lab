@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flight-dynamics-lab"
+version = "0.1.0"
+description = "ISA atmosphere, aircraft performance and longitudinal stability toolkit"
+readme = "README.md"
+requires-python = ">=3.10"
+# Core physics uses only the standard library; numpy/matplotlib are
+# needed solely for the `plot` CLI command.
+dependencies = []
+
+[project.optional-dependencies]
+plot = ["numpy", "matplotlib"]
+
+[project.scripts]
+flight-dynamics-lab = "flight_dynamics_lab.cli:main"
+
+[tool.setuptools]
+packages = ["flight_dynamics_lab"]
